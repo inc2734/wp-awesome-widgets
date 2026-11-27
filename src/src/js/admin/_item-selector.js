@@ -194,16 +194,13 @@ $(() => {
     input.val(value).trigger('change');
   }
 
-  function _request(restBase, param) {
-    const newParam = wp_awesome_widgets_item_selector_wp_api.root.match(/\?/)
-      ? param.replace( '?', '&' )
-      : param;
-
+  function _request(restBase, params) {
     return $.ajax(
       {
         dataType: 'json',
         type    : 'GET',
-        url     : wp_awesome_widgets_item_selector_wp_api.root + 'wp/v2/' + restBase + newParam
+        url     : wp_awesome_widgets_item_selector_wp_api.root + 'wp/v2/' + restBase,
+        data    : params
       }
     );
   }
@@ -226,12 +223,13 @@ $(() => {
     const postType     = wrapper.find('.wpaw-item-selector__post-type').val();
     const keywords     = wrapper.find('.wpaw-item-selector__search__input').val();
 
-    let param = '';
-    param  = '?per_page=' + area.attr('data-per-page');
-    param += '&offset=' + area.attr('data-offset');
+    const params = {
+      per_page: area.attr('data-per-page'),
+      offset  : area.attr('data-offset')
+    };
 
     if (keywords) {
-      param += '&search=' + keywords;
+      params.search = keywords;
     }
 
     if ('true' === area.attr('data-loading')) {
@@ -245,7 +243,7 @@ $(() => {
     area.append('<span class="spinner"></span>');
     area.attr('data-loading', 'true');
 
-    const jqxhr = _request(postType, param)
+    const jqxhr = _request(postType, params)
       .done((data) => {
         if (0 < data.length) {
           _renderItems(area, data);
