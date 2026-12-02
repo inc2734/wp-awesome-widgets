@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "416e5a73f65af370b2574bc5fc6ba63c",
+    "content-hash": "b2dd0c6e2d21f18263e28037961a9b0d",
     "packages": [
         {
             "name": "inc2734/wp-adsense",
@@ -101,16 +101,16 @@
         },
         {
             "name": "inc2734/wp-plugin-view-controller",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-plugin-view-controller.git",
-                "reference": "35b9071002fd467701a7e9c87d463e573e61f197"
+                "reference": "5e4674619af8044d8b4e3ed80b17d2bf960d875b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-plugin-view-controller/zipball/35b9071002fd467701a7e9c87d463e573e61f197",
-                "reference": "35b9071002fd467701a7e9c87d463e573e61f197",
+                "url": "https://api.github.com/repos/inc2734/wp-plugin-view-controller/zipball/5e4674619af8044d8b4e3ed80b17d2bf960d875b",
+                "reference": "5e4674619af8044d8b4e3ed80b17d2bf960d875b",
                 "shasum": ""
             },
             "require": {
@@ -142,31 +142,34 @@
             ],
             "support": {
                 "issues": "https://github.com/inc2734/wp-plugin-view-controller/issues",
-                "source": "https://github.com/inc2734/wp-plugin-view-controller/tree/1.1.1"
+                "source": "https://github.com/inc2734/wp-plugin-view-controller/tree/1.1.2"
             },
-            "time": "2020-11-17T17:30:37+00:00"
+            "time": "2026-12-02T04:55:45+00:00"
         },
         {
             "name": "inc2734/wp-profile-box",
-            "version": "2.5.0",
+            "version": "2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-profile-box.git",
-                "reference": "bfa8a1b8f2eaa6f01d2e0ce5e8225cbdb61b6718"
+                "reference": "8213ea961c1c975c98cd71b32f503021d7b190fa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-profile-box/zipball/bfa8a1b8f2eaa6f01d2e0ce5e8225cbdb61b6718",
-                "reference": "bfa8a1b8f2eaa6f01d2e0ce5e8225cbdb61b6718",
+                "url": "https://api.github.com/repos/inc2734/wp-profile-box/zipball/8213ea961c1c975c98cd71b32f503021d7b190fa",
+                "reference": "8213ea961c1c975c98cd71b32f503021d7b190fa",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4"
             },
             "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.7.1",
-                "wp-coding-standards/wpcs": "^2.3",
-                "yoast/phpunit-polyfills": "^1.0"
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "phpcompatibility/phpcompatibility-wp": "^2.1.8",
+                "phpunit/phpunit": "^9.6",
+                "squizlabs/php_codesniffer": "^3.13.6",
+                "wp-coding-standards/wpcs": "^3.4.1",
+                "yoast/phpunit-polyfills": "^2.0"
             },
             "type": "library",
             "autoload": {
@@ -187,9 +190,9 @@
             "description": "A library to add profile box for WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-profile-box/issues",
-                "source": "https://github.com/inc2734/wp-profile-box/tree/2.5.0"
+                "source": "https://github.com/inc2734/wp-profile-box/tree/2.6.3"
             },
-            "time": "2023-08-09T01:37:42+00:00"
+            "time": "2026-12-01T05:31:50+00:00"
         }
     ],
     "packages-dev": [
