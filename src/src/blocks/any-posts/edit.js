@@ -15,20 +15,17 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 
-import { useEffect } from '@wordpress/element';
 import { postList as icon } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
+
+import useWidgetInstanceId from '../use-widget-instance-id';
 
 export default function ( { attributes, setAttributes, clientId } ) {
 	const { showThumbnail, showTaxonomy, items: oldItems } = attributes;
 	let items = oldItems;
 	items = JSON.parse( items );
 
-	useEffect( () => {
-		if ( ! attributes.clientId ) {
-			setAttributes( { clientId } );
-		}
-	}, [ clientId ] );
+	useWidgetInstanceId( clientId );
 
 	const onChangeShowThumbnail = ( value ) =>
 		setAttributes( {

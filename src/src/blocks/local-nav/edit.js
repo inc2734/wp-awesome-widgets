@@ -1,7 +1,6 @@
 import ServerSideRender from '@wordpress/server-side-render';
 
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 import {
@@ -11,15 +10,13 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 
+import useWidgetInstanceId from '../use-widget-instance-id';
+
 export default function ( { attributes, setAttributes, clientId } ) {
 	const { direction, displayTopLevelPageTitle, displayOnlyHaveDescendants } =
 		attributes;
 
-	useEffect( () => {
-		if ( ! attributes.clientId ) {
-			setAttributes( { clientId } );
-		}
-	}, [ clientId ] );
+	useWidgetInstanceId( clientId );
 
 	const onChangeDirection = ( value ) =>
 		setAttributes( {

@@ -2,17 +2,14 @@ import ServerSideRender from '@wordpress/server-side-render';
 
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { Disabled, PanelBody, TextareaControl } from '@wordpress/components';
-import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+
+import useWidgetInstanceId from '../use-widget-instance-id';
 
 export default function ( { setAttributes, attributes, clientId } ) {
 	const { description } = attributes;
 
-	useEffect( () => {
-		if ( ! attributes.clientId ) {
-			setAttributes( { clientId } );
-		}
-	}, [ clientId ] );
+	useWidgetInstanceId( clientId );
 
 	const onChangeDescription = ( value ) =>
 		setAttributes( {

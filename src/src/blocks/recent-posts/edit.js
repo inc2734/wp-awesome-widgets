@@ -2,7 +2,7 @@ import ServerSideRender from '@wordpress/server-side-render';
 
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { useSelect } from '@wordpress/data';
-import { useMemo, useEffect } from '@wordpress/element';
+import { useMemo } from '@wordpress/element';
 import { postList as icon } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 
@@ -18,14 +18,12 @@ import {
 
 import { toNumber } from '../../js/helper/block';
 
+import useWidgetInstanceId from '../use-widget-instance-id';
+
 export default function ( { attributes, setAttributes, clientId } ) {
 	const { postType, postsPerPage, showThumbnail, showTaxonomy } = attributes;
 
-	useEffect( () => {
-		if ( ! attributes.clientId ) {
-			setAttributes( { clientId } );
-		}
-	}, [ clientId ] );
+	useWidgetInstanceId( clientId );
 
 	const allPostTypes = useSelect( ( select ) => {
 		const { getPostTypes } = select( 'core' );
